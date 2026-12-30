@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TaskFlow-ToDo System</title>
+    <link rel="stylesheet"
+    href="{{url_for('static',filename='style.css')}}"">
+</head>
+<body>
+    <h1>Welcome to TaskFlow</h1>
+    <p>Design your day,Execute your plan, optimize your life.</p>
+    <h2>Dashboard of our TaskFlow</h2>
+    <h3>Total Lists:0</h3>
+    <h3>Total Tasks:0</h3>
+    <h3>Completed Tasks:0</h3>
+
+    <h2>Create a New List</h2>
+    <form action="/add_list"method="POST">
+    <input type="text" name="list_name"
+    placeholder="Enter list name"required>
+   <button type="submit> Create List</
+    button>
+   </form>
+    <h2>Your Todo Lists</h2>
+    {% for item in lists%}
+    <p>{{ item[1]}}</p>
+    {% endfor %}
+
+    
+</body>
+</html>
