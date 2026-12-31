@@ -1,0 +1,27 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h2>Edit List Name</h2>
+
+    <form method="POST">
+        <input
+            type="text"
+            name="list_name"
+            value="{{ todo_list[1] }}"
+            required
+        >
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <a href="/">Back to Home</a>
+
+</body>
+</html>

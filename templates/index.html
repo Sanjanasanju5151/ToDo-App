@@ -1,30 +1,110 @@
+
 <!DOCTYPE html>
 <html>
 <head>
-    <title>TaskFlow-ToDo System</title>
-    <link rel="stylesheet"
-    href="{{url_for('static',filename='style.css')}}"">
+    <title>My ToDo App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
-    <h1>Welcome to TaskFlow</h1>
-    <p>Design your day,Execute your plan, optimize your life.</p>
-    <h2>Dashboard of our TaskFlow</h2>
-    <h3>Total Lists:0</h3>
-    <h3>Total Tasks:0</h3>
-    <h3>Completed Tasks:0</h3>
 
-    <h2>Create a New List</h2>
-    <form action="/add_list"method="POST">
-    <input type="text" name="list_name"
-    placeholder="Enter list name"required>
-   <button type="submit> Create List</
-    button>
-   </form>
+<body>
+
     <h2>Your Todo Lists</h2>
-    {% for item in lists%}
-    <p>{{ item[1]}}</p>
+    <div class="dashboard">
+
+    <div class="dashboard-card completed-card">
+        <h3>Completed Tasks</h3>
+        <h2>{{ completed_tasks }}</h2>
+    </div>
+
+    <div class="dashboard-card pending-card">
+        <h3>Pending Tasks</h3>
+        <h2>{{ pending_tasks }}</h2>
+    </div>
+
+</div>
+
+    <form action="/add_list" method="POST">
+        <input type="text" name="list_name" placeholder="Enter list name" required>
+        <button type="submit">Create List</button>
+    </form>
+
+{% for todo_list in lists %}
+
+    <div class="list-box">
+
+        
+
+<div class="list-header">
+
+    <h3>{{ todo_list[1] }}</h3>
+
+    <div class="list-actions">
+
+        <a href="/edit_list/{{ todo_list[0] }}">Edit List</a>
+
+        <form action="/delete_list/{{ todo_list[0] }}" method="POST">
+            <button type="submit">Delete List</button>
+        </form>
+
+    </div>
+
+</div>
+
+
+
+       
+
+
+
+{% for task in all_tasks[todo_list[0]] %}
+
+<div class="task-row">
+
+    <form action="/complete_task/{{ task[0] }}" method="POST">
+        <input
+            type="checkbox"
+            {% if task[3] %}checked{% endif %}
+            onchange="this.form.submit()"
+        >
+    </form>
+
+    <div class="task-details">
+
+    <span class="{% if task[3] %}completed{% endif %}">
+        {{ task[2] }}
+    </span>
+
+
+</div>
+
+    <div class="task-actions">
+
+        <a href="/edit_task/{{ task[0] }}">Edit</a>
+
+        <form action="/delete_task/{{ task[0] }}" method="POST">
+            <button type="submit">Delete</button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endfor %}
+
+
+
+
+
+       <form action="/add_task/{{ todo_list[0] }}" method="POST">
+    <input type="text" name="task_title" placeholder="Enter task" required>
+
+    <button type="submit">Add Task</button>
+</form>
+
+    </div>
+
     {% endfor %}
 
-    
+
 </body>
 </html>
